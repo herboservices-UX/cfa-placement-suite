@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  --bg-obsidian: #060709;
+  --bg-surface: #0b0d12;
+  --bg-elevated: #11151d;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text-primary: #f4f6f9;
+  --text-secondary: #9ba4b5;
+  --text-muted: #636d7e;
+  --accent-steel: #38bdf8;
+}
+
+@theme inline {
+  --color-background: var(--bg-obsidian);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+}
+
+.bg-arch-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-top-glow {
+  background: radial-gradient(
+    ellipse 75% 45% at 50% 0%,
+    rgba(56, 189, 248, 0.07) 0%,
+    rgba(6, 7, 9, 0) 75%
+  );
+}
+
+::selection {
+  background-color: rgba(56, 189, 248, 0.24);
+  color: #ffffff;
+}

@@ -1,0 +1,221 @@
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight, Check, ChevronRight } from "lucide-react";
+import { PLATFORMS, PlatformSpec } from "@/data/landingData";
+
+function PlatformBlock({ platform }: { platform: PlatformSpec }) {
+  const [activeModuleId, setActiveModuleId] = useState(
+    platform.modules[0].id
+  );
+
+  const activeModule =
+    platform.modules.find((mod) => mod.id === activeModuleId) ??
+    platform.modules[0];
+
+  return (
+    <div className="border border-white/[0.1] bg-[#0B0D12]">
+      <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] p-6 md:flex-row md:items-end md:p-8">
+        <div className="max-w-2xl">
+          <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400">
+            {platform.index}
+          </div>
+          <div className="mt-2 flex flex-wrap items-baseline gap-4">
+            <h3 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
+              {platform.name}
+            </h3>
+            <span className="font-mono text-xs text-[#636D7E]">
+              {platform.category}
+            </span>
+          </div>
+          <p className="mt-3 text-sm leading-relaxed text-[#9BA4B5] md:text-base">
+            {platform.tagline}
+          </p>
+        </div>
+
+        <div className="flex flex-col items-start gap-2 md:items-end">
+          {platform.externalUrl ? (
+            <a
+              href={platform.externalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 border border-white/20 bg-white/[0.04] px-4 py-2 font-mono text-xs text-white transition-colors hover:border-sky-400/60 hover:text-sky-300"
+            >
+              <span>{platform.domainLabel}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          ) : (
+            <div className="border border-white/[0.1] bg-[#060709] px-4 py-2 font-mono text-xs text-[#9BA4B5]">
+              {platform.domainLabel}
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        <div className="border-b border-white/[0.08] lg:col-span-5 lg:border-b-0 lg:border-r">
+          <div className="border-b border-white/[0.08] px-6 py-4">
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#636D7E]">
+              Intérêt opérationnel pour un CFA
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#9BA4B5]">
+              {platform.cfaBenefit}
+            </p>
+          </div>
+
+          <div className="divide-y divide-white/[0.06]">
+            {platform.modules.map((mod) => {
+              const isSelected = mod.id === activeModule.id;
+              return (
+                <button
+                  key={mod.id}
+                  type="button"
+                  onClick={() => setActiveModuleId(mod.id)}
+                  className={`flex w-full items-center justify-between px-6 py-4 text-left transition-colors ${
+                    isSelected
+                      ? "bg-[#11151D] text-white"
+                      : "bg-transparent text-[#9BA4B5] hover:bg-white/[0.02] hover:text-white"
+                  }`}
+                >
+                  <div className="flex items-center gap-4">
+                    <span
+                      className={`font-mono text-[11px] ${
+                        isSelected ? "text-sky-400" : "text-[#636D7E]"
+                      }`}
+                    >
+                      {mod.code}
+                    </span>
+                    <span className="text-sm font-medium">{mod.title}</span>
+                  </div>
+                  <ChevronRight
+                    className={`h-4 w-4 transition-transform ${
+                      isSelected
+                        ? "translate-x-0.5 text-sky-400"
+                        : "text-[#636D7E]"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="border-t border-white/[0.08] px-6 py-4">
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#636D7E]">
+              Architecture technique vérifiée
+            </div>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-[#9BA4B5]">
+              {platform.stack.map((tech) => (
+                <span key={tech}>{tech}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col justify-between bg-[#080A0E] p-6 md:p-8 lg:col-span-7">
+          <div>
+            <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
+              <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-sky-400">
+                {activeModule.telemetryTitle}
+              </span>
+              <span className="font-mono text-[11px] text-[#636D7E]">
+                {activeModule.code}
+              </span>
+            </div>
+
+            <h4 className="mt-6 text-xl font-semibold text-white">
+              {activeModule.title}
+            </h4>
+            <p className="mt-2.5 text-sm leading-relaxed text-[#9BA4B5]">
+              {activeModule.summary}
+            </p>
+
+            <ul className="mt-6 space-y-3">
+              {activeModule.bullets.map((bullet) => (
+                <li
+                  key={bullet}
+                  className="flex items-start gap-3 text-sm text-[#D1D7E0]"
+                >
+                  <Check
+                    className="mt-0.5 h-4 w-4 shrink-0 text-sky-400"
+                    strokeWidth={1.75}
+                  />
+                  <span>{bullet}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-8 space-y-4">
+            <div className="border border-white/[0.08] bg-[#0B0D12]">
+              <div className="grid grid-cols-1 divide-y divide-white/[0.06] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {activeModule.telemetryRows.map((row) => (
+                  <div key={row.key} className="p-4">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#636D7E]">
+                      {row.key}
+                    </div>
+                    <div className="mt-1.5 text-xs font-medium text-white">
+                      {row.value}
+                    </div>
+                    <div className="mt-2 font-mono text-[10px] text-sky-400">
+                      {row.state}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="border border-white/[0.08] bg-[#0B0D12] p-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#636D7E]">
+                Séquence d&apos;exécution
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {activeModule.pipelineSteps.map((step, idx) => (
+                  <div
+                    key={step}
+                    className="border border-white/[0.06] bg-[#060709] px-3 py-2"
+                  >
+                    <div className="font-mono text-[10px] text-sky-400">
+                      0{idx + 1}
+                    </div>
+                    <div className="mt-1 text-xs text-[#D1D7E0]">{step}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function PlatformShowcase() {
+  return (
+    <section
+      id="plateformes"
+      className="border-b border-white/[0.08] py-20 md:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="mb-12 max-w-3xl">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400">
+            ARCHITECTURE PRODUIT // DEUX PLATEFORMES EN PRODUCTION
+          </p>
+          <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
+            Deux systèmes complémentaires pour le taux de placement des CFA.
+          </h2>
+          <p className="mt-4 text-sm leading-relaxed text-[#9BA4B5] md:text-base">
+            L&apos;un génère de nouveaux partenaires employeurs de manière
+            structurée ; l&apos;autre standardise et prépare les CV de vos
+            étudiants aux couleurs de votre établissement.
+          </p>
+        </div>
+
+        <div className="space-y-12">
+          {PLATFORMS.map((platform) => (
+            <PlatformBlock key={platform.id} platform={platform} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
