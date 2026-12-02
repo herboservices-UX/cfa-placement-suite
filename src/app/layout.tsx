@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { PROFILES } from "@/data/landingData";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,11 +13,22 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "Alexandre Herbin — Alternance, Relations Entreprises & Outils CFA",
-  description:
-    "Présentation d'alex.io et Joe : deux plateformes en production dédiées à l'acquisition d'entreprises partenaires et à la standardisation des CV pour les CFA et écoles.",
-};
+export function generateMetadata(): Metadata {
+  const siteProfile = process.env.SITE_PROFILE;
+  if (siteProfile === "alexis") {
+    return {
+      title: `${PROFILES.alexis.fullName} — Infrastructure de Placement CFA : alex.io & Joe`,
+      description:
+        "Déploiement unifié d'alex.io (acquisition d'entreprises partenaires) et Joe (conciergerie de CV marque blanche) pour les CFA et écoles.",
+    };
+  }
+
+  return {
+    title: `${PROFILES.alexandre.fullName} — Alternance, Relations Entreprises & Outils CFA`,
+    description:
+      "Présentation d'alex.io et Joe : deux plateformes en production dédiées à l'acquisition d'entreprises partenaires et à la standardisation des CV pour les CFA et écoles.",
+  };
+}
 
 export default function RootLayout({
   children,
