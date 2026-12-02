@@ -56,7 +56,7 @@ function PlatformBlock({ platform }: { platform: PlatformSpec }) {
         <div className="border-b border-white/[0.08] lg:col-span-5 lg:border-b-0 lg:border-r">
           <div className="border-b border-white/[0.08] px-6 py-4">
             <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#636D7E]">
-              Intérêt opérationnel pour un CFA
+              Intérêt concret pour votre établissement
             </div>
             <p className="mt-1.5 text-xs leading-relaxed text-[#9BA4B5]">
               {platform.cfaBenefit}
@@ -88,7 +88,7 @@ function PlatformBlock({ platform }: { platform: PlatformSpec }) {
                     <span className="text-sm font-medium">{mod.title}</span>
                   </div>
                   <ChevronRight
-                    className={`h-4 w-4 transition-transform ${
+                    className={`h-4 w-4 shrink-0 transition-transform ${
                       isSelected
                         ? "translate-x-0.5 text-sky-400"
                         : "text-[#636D7E]"
@@ -101,11 +101,17 @@ function PlatformBlock({ platform }: { platform: PlatformSpec }) {
 
           <div className="border-t border-white/[0.08] px-6 py-4">
             <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#636D7E]">
-              Architecture technique vérifiée
+              Bénéfices clés constatés
             </div>
-            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] text-[#9BA4B5]">
-              {platform.stack.map((tech) => (
-                <span key={tech}>{tech}</span>
+            <div className="mt-2.5 grid grid-cols-1 gap-1.5 sm:grid-cols-2">
+              {platform.keyOutcomes.map((outcome) => (
+                <div
+                  key={outcome}
+                  className="flex items-center gap-2 text-xs text-[#9BA4B5]"
+                >
+                  <span className="h-1 w-1 shrink-0 bg-sky-400" />
+                  <span>{outcome}</span>
+                </div>
               ))}
             </div>
           </div>
@@ -115,10 +121,10 @@ function PlatformBlock({ platform }: { platform: PlatformSpec }) {
           <div>
             <div className="flex items-center justify-between border-b border-white/[0.08] pb-4">
               <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-sky-400">
-                {activeModule.telemetryTitle}
+                {activeModule.outcomeHeader}
               </span>
               <span className="font-mono text-[11px] text-[#636D7E]">
-                {activeModule.code}
+                ÉTAPE {activeModule.code}
               </span>
             </div>
 
@@ -148,17 +154,17 @@ function PlatformBlock({ platform }: { platform: PlatformSpec }) {
           <div className="mt-8 space-y-4">
             <div className="border border-white/[0.08] bg-[#0B0D12]">
               <div className="grid grid-cols-1 divide-y divide-white/[0.06] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-                {activeModule.telemetryRows.map((row) => (
-                  <div key={row.key} className="p-4">
+                {activeModule.outcomes.map((item) => (
+                  <div key={item.beneficiary} className="p-4">
                     <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#636D7E]">
-                      {row.key}
+                      {item.beneficiary}
                     </div>
-                    <div className="mt-1.5 text-xs font-medium text-white">
-                      {row.value}
+                    <div className="mt-1.5 text-xs font-semibold text-sky-400">
+                      {item.gain}
                     </div>
-                    <div className="mt-2 font-mono text-[10px] text-sky-400">
-                      {row.state}
-                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#D1D7E0]">
+                      {item.impact}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -166,10 +172,10 @@ function PlatformBlock({ platform }: { platform: PlatformSpec }) {
 
             <div className="border border-white/[0.08] bg-[#0B0D12] p-4">
               <div className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#636D7E]">
-                Séquence d&apos;exécution
+                Parcours utilisateur en 4 temps
               </div>
               <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {activeModule.pipelineSteps.map((step, idx) => (
+                {activeModule.journeySteps.map((step, idx) => (
                   <div
                     key={step}
                     className="border border-white/[0.06] bg-[#060709] px-3 py-2"
@@ -198,15 +204,15 @@ export function PlatformShowcase() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12 max-w-3xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400">
-            ARCHITECTURE PRODUIT // DEUX PLATEFORMES EN PRODUCTION
+            CE QUE VOUS DÉPLOYEZ // DEUX PLATEFORMES COMPLÉMENTAIRES
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
-            Deux systèmes complémentaires pour le taux de placement des CFA.
+            Plus d&apos;entreprises partenaires et des étudiants mieux placés.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#9BA4B5] md:text-base">
-            L&apos;un génère de nouveaux partenaires employeurs de manière
-            structurée ; l&apos;autre standardise et prépare les CV de vos
-            étudiants aux couleurs de votre établissement.
+            Découvrez concrètement ce qu&apos;apportent alex.io et Joe à vos
+            équipes relations entreprises, à vos conseillers pédagogiques, à vos
+            alternants et aux recruteurs partenaires.
           </p>
         </div>
 
