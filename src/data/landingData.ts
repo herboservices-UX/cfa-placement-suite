@@ -66,7 +66,9 @@ export interface PlatformSpec {
   index: string;
   name: string;
   domainLabel: string;
-  externalUrl?: string;
+  externalUrl: string;
+  previewImageSrc: string;
+  previewImageAlt: string;
   category: string;
   tagline: string;
   cfaBenefit: string;
@@ -258,7 +260,9 @@ export const PLATFORMS: PlatformSpec[] = [
     index: "01 // TROUVER DES ENTREPRISES PARTENAIRES",
     name: "alex.io",
     domainLabel: "myalex.io",
-    externalUrl: "https://myalex.io",
+    externalUrl: "https://myalex.io/",
+    previewImageSrc: "/images/preview-myalex.png",
+    previewImageAlt: "Aperçu en production du site myalex.io",
     category: "Acquisition d'entreprises partenaires & suivi relations entreprises",
     tagline:
       "Obtenir plus d'entreprises partenaires autour de vos campus sans prospection manuelle ni envois de masse.",
@@ -421,7 +425,10 @@ export const PLATFORMS: PlatformSpec[] = [
     id: "joe",
     index: "02 // STANDARDISER LES CV AUX COULEURS DE L'ÉCOLE",
     name: "Joe",
-    domainLabel: "Conciergerie CV Marque Blanche",
+    domainLabel: "joe-rust.vercel.app",
+    externalUrl: "https://joe-rust.vercel.app/",
+    previewImageSrc: "/images/preview-joe.png",
+    previewImageAlt: "Aperçu en production du site Joe",
     category: "Standardisation aux couleurs du CFA & mise en relation recruteurs",
     tagline:
       "Donner à chaque étudiant un CV irréprochable aux couleurs de votre école et accélérer sa mise en relation avec les entreprises.",

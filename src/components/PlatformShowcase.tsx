@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Check, ChevronRight, Globe } from "lucide-react";
 import { PLATFORMS, PlatformSpec } from "@/data/landingData";
 
 function PlatformBlock({ platform }: { platform: PlatformSpec }) {
@@ -15,8 +16,8 @@ function PlatformBlock({ platform }: { platform: PlatformSpec }) {
 
   return (
     <div className="border border-white/[0.1] bg-[#0B0D12]">
-      <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] p-6 md:flex-row md:items-end md:p-8">
-        <div className="max-w-2xl">
+      <div className="grid grid-cols-1 items-center gap-8 border-b border-white/[0.08] p-6 md:p-8 lg:grid-cols-12">
+        <div className="lg:col-span-6">
           <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400">
             {platform.index}
           </div>
@@ -31,24 +32,59 @@ function PlatformBlock({ platform }: { platform: PlatformSpec }) {
           <p className="mt-3 text-sm leading-relaxed text-[#9BA4B5] md:text-base">
             {platform.tagline}
           </p>
-        </div>
 
-        <div className="flex flex-col items-start gap-2 md:items-end">
-          {platform.externalUrl ? (
+          <div className="mt-6 flex flex-wrap items-center gap-4">
             <a
               href={platform.externalUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 border border-white/20 bg-white/[0.04] px-4 py-2 font-mono text-xs text-white transition-colors hover:border-sky-400/60 hover:text-sky-300"
+              className="inline-flex items-center gap-2.5 bg-white px-4 py-2.5 text-xs font-medium text-[#060709] transition-colors hover:bg-sky-100"
             >
-              <span>{platform.domainLabel}</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <Globe className="h-3.5 w-3.5" strokeWidth={1.75} />
+              <span>Accéder à {platform.domainLabel}</span>
+              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.75} />
             </a>
-          ) : (
-            <div className="border border-white/[0.1] bg-[#060709] px-4 py-2 font-mono text-xs text-[#9BA4B5]">
-              {platform.domainLabel}
+
+            <span className="font-mono text-[11px] text-[#636D7E]">
+              {platform.externalUrl}
+            </span>
+          </div>
+        </div>
+
+        <div className="lg:col-span-6">
+          <a
+            href={platform.externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Aperçu et accès au site ${platform.externalUrl}`}
+            className="group block border border-white/[0.12] bg-[#060709] transition-colors hover:border-sky-400/60"
+          >
+            <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0E1117] px-3.5 py-2.5">
+              <div className="flex min-w-0 items-center gap-2">
+                <Globe
+                  className="h-3.5 w-3.5 shrink-0 text-sky-400"
+                  strokeWidth={1.75}
+                />
+                <span className="truncate font-mono text-[11px] text-[#D1D7E0] transition-colors group-hover:text-white">
+                  {platform.externalUrl}
+                </span>
+              </div>
+              <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] uppercase tracking-[0.14em] text-sky-400 transition-colors group-hover:text-white">
+                <span>Ouvrir le site</span>
+                <ArrowUpRight className="h-3 w-3" />
+              </span>
             </div>
-          )}
+
+            <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#060709]">
+              <Image
+                src={platform.previewImageSrc}
+                alt={platform.previewImageAlt}
+                fill
+                sizes="(max-width: 1024px) 100vw, 540px"
+                className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.015]"
+              />
+            </div>
+          </a>
         </div>
       </div>
 
@@ -204,15 +240,16 @@ export function PlatformShowcase() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12 max-w-3xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400">
-            CE QUE VOUS DÉPLOYEZ // DEUX PLATEFORMES COMPLÉMENTAIRES
+            CE QUE VOUS DÉPLOYEZ // DEUX PLATEFORMES EN PRODUCTION
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
             Plus d&apos;entreprises partenaires et des étudiants mieux placés.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#9BA4B5] md:text-base">
-            Découvrez concrètement ce qu&apos;apportent alex.io et Joe à vos
-            équipes relations entreprises, à vos conseillers pédagogiques, à vos
-            alternants et aux recruteurs partenaires.
+            Consultez l&apos;aperçu en ligne de chaque plateforme et découvrez
+            concrètement ce qu&apos;apportent alex.io et Joe à vos équipes
+            relations entreprises, à vos conseillers, à vos alternants et aux
+            recruteurs partenaires.
           </p>
         </div>
 
