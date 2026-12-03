@@ -25,7 +25,7 @@ export function LandingPageShell({ profile }: LandingPageShellProps) {
         <Navbar profile={profile} />
         <main className="flex-1">
           <HeroSection profile={profile} />
-          <PlatformShowcase />
+          <PlatformShowcase profile={profile} />
           <CapabilitySection profile={profile} />
           <AgreementContactSection profile={profile} />
         </main>
@@ -33,7 +33,7 @@ export function LandingPageShell({ profile }: LandingPageShellProps) {
         <footer className="border-t border-white/[0.08] bg-[#060709] py-8">
           <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-6 font-mono text-[11px] text-[#636D7E] sm:flex-row sm:items-center">
             <div>
-              {profile.fullName} — alex.io &amp; Joe
+              {profile.fullName} — {profile.footerBrandLabel}
             </div>
             <div className="flex flex-wrap items-center gap-6">
               <a

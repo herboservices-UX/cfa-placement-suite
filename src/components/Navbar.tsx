@@ -21,7 +21,7 @@ export function Navbar({ profile }: NavbarProps) {
               {profile.fullName}
             </span>
             <span className="hidden whitespace-nowrap font-mono text-[10px] uppercase tracking-[0.16em] text-[#636D7E] sm:block">
-              alex.io / Joe — CFA &amp; Écoles
+              {profile.brandSublabel}
             </span>
           </div>
         </div>
@@ -31,13 +31,13 @@ export function Navbar({ profile }: NavbarProps) {
             href="#plateformes"
             className="whitespace-nowrap transition-colors hover:text-white"
           >
-            Plateformes
+            {profile.navPlatformLabel}
           </a>
           <a
             href="#dispositif"
             className="whitespace-nowrap transition-colors hover:text-white"
           >
-            Approche
+            {profile.navCapabilityLabel}
           </a>
           <a
             href="#accord"

@@ -17,9 +17,9 @@ export function generateMetadata(): Metadata {
   const siteProfile = process.env.SITE_PROFILE;
   if (siteProfile === "alexis") {
     return {
-      title: `${PROFILES.alexis.fullName} — Infrastructure de Placement CFA : alex.io & Joe`,
+      title: `${PROFILES.alexis.fullName} — Joe : Conciergerie CV & Placement CFA`,
       description:
-        "Déploiement unifié d'alex.io (acquisition d'entreprises partenaires) et Joe (conciergerie de CV marque blanche) pour les CFA et écoles.",
+        "Déploiement de Joe pour les CFA et écoles : standardisation des CV aux couleurs de l'établissement, préparation des étudiants et books de promotion.",
     };
   }
 

@@ -4,9 +4,9 @@ import { LandingPageShell } from "@/components/LandingPageShell";
 import { PROFILES } from "@/data/landingData";
 
 export const metadata: Metadata = {
-  title: "Alexis Menouret — Infrastructure de Placement CFA : alex.io & Joe",
+  title: "Alexis Menouret — Joe : Conciergerie CV & Placement CFA",
   description:
-    "Déploiement unifié d'alex.io (acquisition d'entreprises partenaires) et Joe (conciergerie de CV marque blanche) pour les CFA et écoles. Contact : Alexis Menouret.",
+    "Déploiement de Joe pour les CFA et écoles : standardisation des CV aux couleurs de l'établissement, préparation des étudiants et books de promotion. Contact : Alexis Menouret.",
 };
 
 export default function AlexisPage() {

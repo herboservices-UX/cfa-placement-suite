@@ -22,6 +22,11 @@ export interface ProfileConfig {
   mode: ProfileMode;
   fullName: string;
   roleTitle: string;
+  brandSublabel: string;
+  footerBrandLabel: string;
+  navPlatformLabel: string;
+  navCapabilityLabel: string;
+  navAgreementLabel: string;
   indexLabel: string;
   headline: string;
   subheadline: string;
@@ -34,6 +39,10 @@ export interface ProfileConfig {
   navActionLabel: string;
   primaryCtaLabel: string;
   heroSpecs: HeroMetric[];
+  showcaseIndex: string;
+  showcaseHeading: string;
+  showcaseIntro: string;
+  platformIds: ("alex" | "joe")[];
   capabilityIndex: string;
   capabilityHeading: string;
   capabilityIntro: string;
@@ -82,6 +91,11 @@ export const PROFILES: Record<ProfileMode, ProfileConfig> = {
     fullName: "Alexandre Herbin",
     roleTitle:
       "Chargé / Responsable Alternance, Admissions & Relations Entreprises — Conception d'outils sur mesure",
+    brandSublabel: "alex.io / Joe — CFA & Écoles",
+    footerBrandLabel: "alex.io & Joe",
+    navPlatformLabel: "Plateformes",
+    navCapabilityLabel: "Approche",
+    navAgreementLabel: "Accord",
     indexLabel: "CANDIDATURE HYBRIDE // RELATIONS ENTREPRISES & OUTILS CFA",
     headline:
       "Augmenter vos placements en entreprise avec des outils déjà opérationnels.",
@@ -112,6 +126,12 @@ export const PROFILES: Record<ProfileMode, ProfileConfig> = {
         detail: "Création de solutions adaptées à chaque besoin de votre CFA",
       },
     ],
+    showcaseIndex: "CE QUE VOUS DÉPLOYEZ // DEUX PLATEFORMES EN PRODUCTION",
+    showcaseHeading:
+      "Plus d'entreprises partenaires et des étudiants mieux placés.",
+    showcaseIntro:
+      "Consultez l'aperçu en ligne de chaque plateforme et découvrez concrètement ce qu'apportent alex.io et Joe à vos équipes relations entreprises, à vos conseillers, à vos alternants et aux recruteurs partenaires.",
+    platformIds: ["alex", "joe"],
     capabilityIndex: "03 // VALEUR AJOUTÉE DU PROFIL HYBRIDE",
     capabilityHeading:
       "Libérer vos équipes des tâches répétitives pour signer plus de contrats.",
@@ -168,12 +188,18 @@ export const PROFILES: Record<ProfileMode, ProfileConfig> = {
   alexis: {
     mode: "alexis",
     fullName: "Alexis Menouret",
-    roleTitle: "Partenariats Écoles & CFA — Déploiement unifié alex.io & Joe",
-    indexLabel: "SOLUTIONS DE PLACEMENT CFA // PARTENAIRES & CONCIERGERIE CV",
+    roleTitle:
+      "Partenariats Écoles & CFA — Déploiement de la plateforme Joe",
+    brandSublabel: "Joe — Conciergerie CV & Placement CFA",
+    footerBrandLabel: "Joe — Conciergerie CV & Placement CFA",
+    navPlatformLabel: "La plateforme",
+    navCapabilityLabel: "Bénéfices",
+    navAgreementLabel: "Déploiement",
+    indexLabel: "CONCIERGERIE CV & PLACEMENT CFA // PLATEFORME JOE",
     headline:
-      "Plus d'entreprises partenaires. Des CV étudiants aux couleurs de votre école.",
+      "Des CV standardisés aux couleurs de votre école. Un placement étudiant accéléré.",
     subheadline:
-      "Nous équipons les CFA et écoles avec deux plateformes complémentaires prêtes à l'emploi : alex.io pour trouver davantage d'entreprises prêtes à recruter vos alternants, et Joe pour transformer chaque étudiant en profil standardisé aux couleurs de votre établissement.",
+      "Joe permet aux CFA et établissements d'enseignement supérieur de transformer chaque CV étudiant en profil homogène, vérifié et habillé à l'identité visuelle de l'école — pour gagner du temps en interne et convaincre plus vite les entreprises partenaires.",
     photoSrc: "/images/alexis-menouret.jpg",
     photoAlt: "Portrait professionnel d'Alexis Menouret",
     photoTone: "light-studio",
@@ -184,73 +210,85 @@ export const PROFILES: Record<ProfileMode, ProfileConfig> = {
     primaryCtaLabel: "Appeler Alexis",
     heroSpecs: [
       {
-        label: "Acquisition employeurs",
-        value: "alex.io",
-        detail: "Trouver et contacter de nouvelles entreprises partenaires en continu",
+        label: "Image d'établissement",
+        value: "100 % Marque Blanche",
+        detail: "Logo, couleurs et style de CV de chaque école appliqués automatiquement",
       },
       {
-        label: "Conciergerie CV",
-        value: "Joe",
-        detail: "Standardiser les CV aux couleurs de l'école et faciliter le recrutement",
+        label: "Équipes pédagogiques",
+        value: "Zéro retouche manuelle",
+        detail: "Validation en un clic et diffusion instantanée par promotion",
       },
       {
-        label: "Mise en service",
-        value: "Clé en main",
-        detail: "Personnalisation à l'image de votre établissement en quelques jours",
+        label: "Recruteurs & étudiants",
+        value: "Entretiens accélérés",
+        detail: "Books de promotion intelligents, pitch vidéo, QR Code et coaching entretien",
       },
     ],
-    capabilityIndex: "03 // BOUCLE COMPLÈTE DE PLACEMENT",
+    showcaseIndex: "DÉCOUVRIR JOE // PLATEFORME EN PRODUCTION POUR LES CFA",
+    showcaseHeading:
+      "Chaque bénéfice concret pour votre CFA, vos étudiants et vos recruteurs.",
+    showcaseIntro:
+      "Explorez l'aperçu en ligne de Joe et parcourez les cinq volets opérationnels qui transforment la qualité de vos candidatures et la vitesse de placement de vos promotions.",
+    platformIds: ["joe"],
+    capabilityIndex: "02 // BÉNÉFICES PAR ACTEUR DE L'ÉTABLISSEMENT",
     capabilityHeading:
-      "Deux leviers réunis pour augmenter durablement votre taux de placement.",
+      "Un impact mesurable pour chaque maillon de la chaîne de placement.",
     capabilityIntro:
-      "Démarcher de nouvelles entreprises ne porte ses fruits que si les profils présentés inspirent confiance. À l'inverse, préparer d'excellents étudiants reste insuffisant sans flux régulier de recruteurs. L'association d'alex.io et de Joe résout les deux versants en même temps.",
+      "Joe a été conçu autour des contraintes réelles d'un CFA : préserver l'exigence de l'image de marque auprès des employeurs, supprimer les tâches répétitives des conseillers et rendre chaque alternant immédiatement opérationnel face aux recruteurs.",
     capabilityPoints: [
       {
         index: "01",
-        title: "Élargir votre réseau d'entreprises partenaires",
+        title: "Direction & Réseau d'écoles : une image homogène multi-marques",
         description:
-          "Vos équipes ciblent facilement les entreprises autour de chaque campus, obtiennent les bons contacts et multiplient les rendez-vous qualifiés sans prospection agressive.",
+          "Que vous pilotiez un CFA unique ou un groupe regroupant plusieurs écoles, chaque établissement dispose de son logo, de sa couleur dominante et de son propre gabarit de CV verrouillé.",
       },
       {
         index: "02",
-        title: "Présenter une image d'école irréprochable",
+        title: "Relations Entreprises : des heures économisées chaque semaine",
         description:
-          "Chaque CV envoyé aux employeurs porte automatiquement votre logo et votre charte graphique, avec un discours candidat clair, structuré et sans faute.",
+          "Plus besoin de corriger les marges, polices et fautes d'orthographe sur des dizaines de fichiers Word. Vous validez les profils en un clic et partagez un lien unique de promotion à vos partenaires.",
       },
       {
         index: "03",
-        title: "Accélérer la mise en relation candidat–recruteur",
+        title: "Étudiants & Alternants : des candidatures plus convaincantes",
         description:
-          "Vos conseillers valident les profils en un clic et partagent des books de promotion où les entreprises repèrent immédiatement les alternants adaptés à leur besoin.",
+          "Chaque apprenant bénéficie d'une reformulation claire de ses expériences, d'un pitch vidéo court, d'un QR Code pour les salons, d'un simulateur d'entretien et d'accroches e-mail ciblées.",
+      },
+      {
+        index: "04",
+        title: "Entreprises Partenaires : un recrutement direct sans friction",
+        description:
+          "Le recruteur consulte un book de promotion propre, saisit son besoin en langage naturel et voit remonter aussitôt les alternants les plus pertinents, avec demande d'entretien en un clic.",
       },
     ],
-    agreementIndex: "04 // MODALITÉS DE DÉPLOIEMENT CFA",
-    agreementHeading: "Une offre unifiée, ajustée à la taille de votre établissement.",
+    agreementIndex: "03 // MODALITÉS DE DÉPLOIEMENT ÉTABLISSEMENT",
+    agreementHeading: "Une mise en place clé en main à l'image de votre école.",
     agreementLead:
-      "Les deux plateformes fonctionnent ensemble pour couvrir à la fois la conquête d'entreprises partenaires et la mise en valeur de vos apprenants, selon un format adapté au nombre de campus et d'étudiants.",
+      "Joe s'adapte à l'organisation de votre CFA — d'une promotion pilote jusqu'au déploiement multi-écoles et multi-campus — avec un paramétrage rapide de vos marques et promotions.",
     agreementOptions: [
       {
-        code: "PACK COMPLET",
-        title: "Dispositif Placement Complet (alex.io + Joe)",
-        description:
-          "Déploiement conjoint de la recherche d'entreprises pour votre équipe relations entreprises et de la conciergerie CV marque blanche pour vos promotions.",
-      },
-      {
         code: "MARQUE BLANCHE",
-        title: "Aux couleurs exactes de votre école",
+        title: "Configuration aux couleurs de vos écoles",
         description:
-          "Intégration complète de votre logo, de vos couleurs et de vos modèles de CV avec accès dédiés pour l'administration CFA, les conseillers et les étudiants.",
+          "Intégration de vos logos, palettes graphiques, modèles typographiques A4 et fiches web pour que chaque CV reflète fidèlement votre établissement.",
       },
       {
-        code: "PILOTE ÉTABLISSEMENT",
-        title: "Démonstration & démarrage accompagné",
+        code: "GESTION PROMOTIONS",
+        title: "Espace Administration CFA & Portail Étudiant",
         description:
-          "Présentation concrète sur vos filières prioritaires, mise en place rapide et accompagnement à la prise en main par vos équipes placement.",
+          "Suivi en temps réel des étudiants prêts à être placés, des demandes d'entretiens entreprises en attente et des profils déjà recrutés.",
+      },
+      {
+        code: "PILOTE & DÉMO",
+        title: "Démonstration personnalisée sur vos filières",
+        description:
+          "Présentation en direct avec Alexis Menouret pour tester Joe sur un cas concret de votre établissement et définir la formule adaptée à vos effectifs.",
       },
     ],
-    contactHeading: "Planifier une démonstration des deux plateformes.",
+    contactHeading: "Planifier une démonstration de Joe pour votre CFA.",
     contactSubcopy:
-      "Contactez Alexis Menouret directement par téléphone ou par e-mail pour voir comment alex.io et Joe peuvent s'intégrer à votre CFA ou votre groupe d'écoles.",
+      "Contactez Alexis Menouret directement par téléphone ou par e-mail pour voir Joe en action aux couleurs de votre établissement.",
   },
 };
 
@@ -423,13 +461,13 @@ export const PLATFORMS: PlatformSpec[] = [
   },
   {
     id: "joe",
-    index: "02 // STANDARDISER LES CV AUX COULEURS DE L'ÉCOLE",
+    index: "01 // CONCIERGERIE CV & PLACEMENT CFA",
     name: "Joe",
     domainLabel: "joe-rust.vercel.app",
     externalUrl: "https://joe-rust.vercel.app/",
     previewImageSrc: "/images/preview-joe.png",
     previewImageAlt: "Aperçu en production du site Joe",
-    category: "Standardisation aux couleurs du CFA & mise en relation recruteurs",
+    category: "Standardisation aux couleurs du CFA & accélération du placement",
     tagline:
       "Donner à chaque étudiant un CV irréprochable aux couleurs de votre école et accélérer sa mise en relation avec les entreprises.",
     cfaBenefit:
@@ -437,8 +475,8 @@ export const PLATFORMS: PlatformSpec[] = [
     keyOutcomes: [
       "CV 100 % aux couleurs de l'école",
       "Zéro retouche manuelle sur Word",
-      "Étudiants mieux préparés",
-      "Sélection rapide par les recruteurs",
+      "Étudiants préparés aux entretiens",
+      "Matching instantané recruteurs",
     ],
     modules: [
       {
@@ -449,7 +487,7 @@ export const PLATFORMS: PlatformSpec[] = [
           "Chaque étudiant crée son profil et obtient un CV PDF A4 ainsi qu'une fiche web verrouillée, habillés instantanément avec le logo et les couleurs de votre établissement.",
         bullets: [
           "Fini les CV disparates ou cassés : la mise en page reste toujours nette et lisible",
-          "Personnalisation complète à l'identité visuelle de votre CFA ou de chaque école du groupe",
+          "Gestion multi-écoles : chaque marque du CFA applique son logo, sa couleur principale et son style de CV",
           "Validation en un clic par vos conseillers avant tout envoi aux entreprises partenaires",
         ],
         outcomeHeader: "BÉNÉFICES UTILISATEUR // IMAGE DE MARQUE ÉCOLE",
@@ -520,9 +558,9 @@ export const PLATFORMS: PlatformSpec[] = [
         summary:
           "Avant de rencontrer une entreprise, l'étudiant s'entraîne sur les vraies questions que pose son CV et génère une accroche adaptée à l'offre visée.",
         bullets: [
-          "Simulateur d'entretien : pose 3 questions ciblées sur les points sensibles du parcours",
+          "Simulateur d'entretien : pose des questions ciblées sur les points sensibles du parcours",
           "Rédaction guidée d'un e-mail de candidature personnalisé à partir de la fiche de poste",
-          "Suivi en temps réel des étudiants encore en recherche ou déjà placés",
+          "Gestion simple par l'étudiant de sa disponibilité (en recherche ou déjà placé)",
         ],
         outcomeHeader: "BÉNÉFICES UTILISATEUR // RÉUSSITE EN ENTRETIEN",
         outcomes: [
@@ -583,6 +621,42 @@ export const PLATFORMS: PlatformSpec[] = [
           "Partager le Book aux partenaires",
           "Le recruteur saisit son besoin",
           "Planifier les entretiens",
+        ],
+      },
+      {
+        id: "pilotage-cfa",
+        code: "05",
+        title: "Pilotage CFA multi-écoles et suivi des entretiens",
+        summary:
+          "Un espace d'administration dédié permet à votre équipe de superviser les promotions, d'approuver les profils et de suivre chaque demande d'entretien en un coup d'œil.",
+        bullets: [
+          "Tableau de bord centralisant talents prêts, promotions actives et demandes d'entretiens en attente",
+          "Gestion multi-marques permettant de piloter plusieurs écoles depuis une même interface",
+          "Suivi continu du passage de chaque étudiant du statut en recherche au statut placé",
+        ],
+        outcomeHeader: "BÉNÉFICES UTILISATEUR // PILOTAGE DIRECTION",
+        outcomes: [
+          {
+            beneficiary: "Directeur de CFA",
+            gain: "Vision claire des placements",
+            impact: "Indicateurs immédiats par école et par promotion sur l'avancement des placements",
+          },
+          {
+            beneficiary: "Conseiller placement",
+            gain: "Réactivité maximale",
+            impact: "Aucune demande d'entretien d'une entreprise partenaire ne reste en attente",
+          },
+          {
+            beneficiary: "Équipe administrative",
+            gain: "Données structurées",
+            impact: "Fini les tableaux manuels dispersés pour suivre qui est prêt ou placé",
+          },
+        ],
+        journeySteps: [
+          "Paramétrer écoles et promos",
+          "Inviter les étudiants",
+          "Suivre les demandes d'entretien",
+          "Mesurer les placements",
         ],
       },
     ],

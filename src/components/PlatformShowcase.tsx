@@ -3,9 +3,15 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ArrowUpRight, Check, ChevronRight, Globe } from "lucide-react";
-import { PLATFORMS, PlatformSpec } from "@/data/landingData";
+import { PLATFORMS, PlatformSpec, ProfileConfig } from "@/data/landingData";
 
-function PlatformBlock({ platform }: { platform: PlatformSpec }) {
+function PlatformBlock({
+  platform,
+  positionIndex,
+}: {
+  platform: PlatformSpec;
+  positionIndex: number;
+}) {
   const [activeModuleId, setActiveModuleId] = useState(
     platform.modules[0].id
   );
@@ -14,12 +20,17 @@ function PlatformBlock({ platform }: { platform: PlatformSpec }) {
     platform.modules.find((mod) => mod.id === activeModuleId) ??
     platform.modules[0];
 
+  const sectionLabel = platform.index.replace(
+    /^\d+\s*\/\//,
+    `0${positionIndex + 1} //`
+  );
+
   return (
     <div className="border border-white/[0.1] bg-[#0B0D12]">
       <div className="grid grid-cols-1 items-center gap-8 border-b border-white/[0.08] p-6 md:p-8 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400">
-            {platform.index}
+            {sectionLabel}
           </div>
           <div className="mt-2 flex flex-wrap items-baseline gap-4">
             <h3 className="text-2xl font-semibold tracking-tight text-white md:text-3xl">
@@ -231,7 +242,11 @@ function PlatformBlock({ platform }: { platform: PlatformSpec }) {
   );
 }
 
-export function PlatformShowcase() {
+export function PlatformShowcase({ profile }: { profile: ProfileConfig }) {
+  const visiblePlatforms = PLATFORMS.filter((platform) =>
+    profile.platformIds.includes(platform.id)
+  );
+
   return (
     <section
       id="plateformes"
@@ -240,22 +255,23 @@ export function PlatformShowcase() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="mb-12 max-w-3xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-sky-400">
-            CE QUE VOUS DÉPLOYEZ // DEUX PLATEFORMES EN PRODUCTION
+            {profile.showcaseIndex}
           </p>
           <h2 className="mt-3 text-2xl font-semibold tracking-tight text-white sm:text-3xl md:text-4xl">
-            Plus d&apos;entreprises partenaires et des étudiants mieux placés.
+            {profile.showcaseHeading}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#9BA4B5] md:text-base">
-            Consultez l&apos;aperçu en ligne de chaque plateforme et découvrez
-            concrètement ce qu&apos;apportent alex.io et Joe à vos équipes
-            relations entreprises, à vos conseillers, à vos alternants et aux
-            recruteurs partenaires.
+            {profile.showcaseIntro}
           </p>
         </div>
 
         <div className="space-y-12">
-          {PLATFORMS.map((platform) => (
-            <PlatformBlock key={platform.id} platform={platform} />
+          {visiblePlatforms.map((platform, idx) => (
+            <PlatformBlock
+              key={platform.id}
+              platform={platform}
+              positionIndex={idx}
+            />
           ))}
         </div>
       </div>
